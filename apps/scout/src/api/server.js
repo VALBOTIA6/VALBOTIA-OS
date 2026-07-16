@@ -1,4 +1,5 @@
 const express = require("express");
+const analyzeWebsite = require("../services/webAnalyzer");
 
 const app = express();
 
@@ -7,14 +8,27 @@ app.use(express.json());
 app.get("/", (req, res) => {
     res.json({
         project: "VALBOTIA SCOUT",
-        version: "0.1.0",
-        status: "ONLINE",
-        message: "API funcionando correctamente 🚀"
+        version: "0.2.0",
+        status: "ONLINE"
     });
 });
 
-const PORT = 3001;
+app.post("/analyze", async (req, res) => {
 
-app.listen(PORT, () => {
-    console.log(`🚀 Scout API escuchando en http://localhost:${PORT}`);
+    const { url } = req.body;
+
+    if (!url) {
+        return res.status(400).json({
+            error: "Debe indicar una URL."
+        });
+    }
+
+    const result = await analyzeWebsite(url);
+
+    res.json(result);
+
+});
+
+app.listen(3001, () => {
+    console.log("🚀 Scout API ejecutándose en puerto 3001");
 });
