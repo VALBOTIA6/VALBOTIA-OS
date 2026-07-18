@@ -1,5 +1,5 @@
 const express = require("express");
-const analyzeWebsite = require("../services/webAnalyzer");
+const auditWebsite = require("../core/auditEngine");
 
 const app = express();
 
@@ -23,7 +23,7 @@ app.post("/analyze", async (req, res) => {
         });
     }
 
-    const result = await analyzeWebsite(url);
+    const result = await auditWebsite(url);
 
     res.json(result);
 

@@ -3,7 +3,9 @@ const cheerio = require("cheerio");
 
 async function analyzeWebsite(url) {
     try {
-        const { data } = await axios.get(url);
+        const { data } = await axios.get(url, {
+    timeout: 10000
+});
 
         const $ = cheerio.load(data);
 
