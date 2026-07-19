@@ -1,14 +1,35 @@
 {
-  "name": "scout",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "@valbotia/scout",
+  "version": "0.1.0",
+  "description": "Scout ($P) - Motor de análisis web e inteligencia empresarial de VALBOTIA OS™",
+  "private": true,
+  "main": "src/main.js",
+  "type": "commonjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/main.js",
+    "dev": "node --watch src/main.js",
+    "server": "node src/api/server.js",
+    "playwright:test": "node src/testPlaywright.js",
+    "lint": "echo \"Lint pendiente\"",
+    "test": "echo \"Tests pendientes\"",
+    "clean": "rm -rf reports/*"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "valbotia",
+    "scout",
+    "prospector",
+    "seo",
+    "marketing",
+    "business",
+    "audit",
+    "playwright",
+    "ai"
+  ],
+  "author": "VALBOTIA",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "axios": "^1.18.1",
     "cheerio": "^1.2.0",
